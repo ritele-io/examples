@@ -4,7 +4,7 @@
 #   OTLP: localhost:4317 (gRPC), localhost:4318 (HTTP)
 services:
   ritele:
-    image: ritele/ritele:0.0.44   # the current release; newer ones are listed at https://ritele.io/changelog/
+    image: ritele/ritele:0.0.49   # the current release; newer ones are listed at https://ritele.io/changelog/
     ports:
       - "4317:4317"
       - "4318:4318"
@@ -17,4 +17,6 @@ services:
     #   RITELE_LOGS: "on"            # store log lines in Ritele: off (the default), on, or loki
     #   RITELE_USAGE_PING: "false"   # turn off the daily usage ping
     #   RITELE_LICENCE_KEY: ...      # paid plans; checked offline
+    #   RITELE_SECRET_KEY: ...       # 16 characters or more; seals stored secrets, and two-factor sign-in needs it
+    #   RITELE_SUBJECT_KEY: ...      # 32 to 128 hex characters (openssl rand -hex 32); turns on Investigate › Users
     restart: unless-stopped
